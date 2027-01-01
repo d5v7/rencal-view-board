@@ -32,4 +32,6 @@ The [release workflow](.github/workflows/release.yml) attaches `dist/board.nsh.j
 
 ## Board details
 
-Event titles wrap to use the available column width. Select a card in the NSH view to open event details and join a meeting. In the Tauri view, select the meeting icon and time to open a recognized link from the event URL, location or description in your browser.
+Event titles wrap to use the available column width. Locations are shown on the card, and events with a recognized video meeting link show the meeting’s icon beside their time. Links are detected in the event URL, location and description.
+
+In the Tauri view, select the meeting icon and time to open the meeting in your browser. NSH views can’t open links, so select the card there and open the meeting from the event details.

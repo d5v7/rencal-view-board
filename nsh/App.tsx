@@ -1,71 +1,19 @@
 import {
   type CalendarEvent,
   cn,
-  dimmed,
   displaySettings,
   epochDay,
   eventsInRange,
-  formatShortDate,
-  formatTime,
-  isSameDay,
   mountView,
-  openEvent,
   startOfWeek,
   today,
   typography,
 } from "@rencomputer/rencal-sdk"
-import { computed, Scroll, Text, View, type ViewRef } from "nsh"
+import { computed, Scroll, Text, View } from "nsh"
+
+import { BoardCard } from "./BoardCard"
 
 const titles = ["Yesterday", "Today", "Tomorrow", "This Week"]
-
-function timeRange(event: CalendarEvent) {
-  if (event.start.kind === "date") return "All day"
-  const { timeFormat } = displaySettings()
-  const same = isSameDay(event.start, event.end)
-  const format = (time: CalendarEvent["start"]) =>
-    (same ? "" : formatShortDate(time) + " ") + formatTime(time, timeFormat)
-  return format(event.start) + " – " + format(event.end)
-}
-
-function Card(props: { event: () => CalendarEvent; showDate: boolean }) {
-  let ref: ViewRef | undefined
-  const event = props.event
-  return (
-    <View
-      ref={ref}
-      class={cn(
-        "flex-row gap-3 px-3 py-1.5 border-b border-border hover:bg-hover",
-        event().selected && "bg-selected",
-      )}
-      style={{ opacity: dimmed() && !event().transient ? 0.45 : 1 }}
-      onPress={() => void openEvent(event(), ref)}
-    >
-      <View class="w-[3px] self-stretch" style={{ backgroundColor: event().paint.color }} />
-      <View class="flex-1 min-w-0">
-        <If when={props.showDate}>
-          <Text class={cn(typography.numericalSm(), "text-muted-foreground")}>
-            {formatShortDate(event().start)}
-          </Text>
-        </If>
-        <Text
-          class={cn(
-            typography.body(),
-            "font-medium",
-            event().status === "cancelled" && "line-through",
-          )}
-        >
-          {event().summary || "Untitled event"}
-        </Text>
-        <Text class={cn(typography.caption(), "text-muted-foreground")}>{timeRange(event())}</Text>
-        <If when={event().location}>
-          <Text class={cn(typography.caption(), "text-muted-foreground truncate")}>
-            {event().location}
-          </Text>
-        </If>
-      </View>
-    </View>
-  )
-}
 
 function Column(props: { index: number; events: () => readonly CalendarEvent[] }) {
   const count = computed(() => props.events().filter((event) => !event.transient).length)
@@ -73,19 +21,32 @@ function Column(props: { index: number; events: () => readonly CalendarEvent[] }
     <View class={cn("flex-1 min-w-0", props.index !== 3 && "border-r border-border")}>
       <View
         class={cn(
-          "flex-row justify-between px-3 py-2 border-b border-border",
-          props.index === 1 ? "bg-accent text-accent-foreground" : "text-muted-foreground",
+          "flex-row items-center justify-between px-3 py-2 border-b border-border",
+          props.index === 1 && "bg-accent",
         )}
       >
-        <Text class={typography.numericalSm()}>{titles[props.index]}</Text>
-        <Text class={typography.numericalSm()}>{count() || ""}</Text>
+        <Text
+          class={cn(
+            typography.numericalSm(),
+            "font-medium uppercase tracking-wide text-muted-foreground",
+          )}
+        >
+          {titles[props.index]}
+        </Text>
+        <Text class={cn(typography.numericalSm(), "text-muted-foreground")}>{count() || ""}</Text>
       </View>
       <Scroll class="flex-1 min-h-0">
         <Each of={props.events()} key={(event) => event.key}>
-          {(event) => <Card event={event} showDate={props.index === 3} />}
+          {(event, index) => (
+            <BoardCard
+              event={event}
+              showDate={props.index === 3}
+              last={() => index() === props.events().length - 1}
+            />
+          )}
         </Each>
         <If when={!props.events().length}>
-          <Text class={cn(typography.caption(), "text-muted-foreground text-center py-8")}>—</Text>
+          <Text class={cn(typography.numerical(), "text-muted-foreground text-center py-8")}>—</Text>
         </If>
       </Scroll>
     </View>
