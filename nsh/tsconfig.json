@@ -1,0 +1,14 @@
+{
+  "extends": "./.nsh/tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "nsh": ["./.nsh/types/nsh/index.d.ts"],
+      "nsh/*": ["./.nsh/types/nsh/*.d.ts"],
+      "@rencomputer/rencal-sdk": ["./.nsh/sdk/sdk/index.tsx"],
+      "@/*": ["./.nsh/sdk/*"],
+      "*": ["./.nsh/types/*.d.ts"]
+    }
+  },
+  "include": ["*.tsx", "src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
+}

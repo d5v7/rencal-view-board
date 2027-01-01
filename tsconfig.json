@@ -1,3 +1,4 @@
 {
-  "extends": "@rencomputer/rencal-sdk/tsconfig.json"
+  "extends": "@rencomputer/rencal-sdk/tsconfig.json",
+  "include": ["src"]
 }

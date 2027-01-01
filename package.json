@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "rencal-sdk build",
-    "dev": "rencal-sdk dev"
+    "build": "rencal-sdk build && cd nsh && pnpm dlx \"${RENCAL_SDK:-@rencomputer/rencal-sdk@0.5.0}\" build",
+    "dev": "rencal-sdk dev",
+    "check": "cd nsh && pnpm dlx \"${RENCAL_SDK:-@rencomputer/rencal-sdk@0.5.0}\" check"
   },
   "devDependencies": {
     "@rencomputer/rencal-sdk": "^0.2.0",
