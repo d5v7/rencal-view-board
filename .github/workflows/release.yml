@@ -24,20 +24,14 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      # Use the same CLI and SDK as the NSH app until SDK 0.5.0 is on npm.
-      - uses: actions/checkout@v7
-        with:
-          repository: t4t5/rencal
-          ref: 1c423d52363905b762e23f657f3111056d179eb8
-          path: rencal
-          persist-credentials: false
-      - name: Install NSH and pack the SDK
-        working-directory: rencal
+      # The NSH version renCal 0.11 runs; keep it in step with nsh/nsh.json.
+      - name: Install NSH
+        working-directory: ${{ runner.temp }}
         run: |
-          bash .github/actions/setup/install-nsh.sh
-          pnpm install --ignore-scripts --frozen-lockfile
-          pnpm --dir packages/sdk pack --pack-destination "$RUNNER_TEMP"
-          echo "RENCAL_SDK=file:$RUNNER_TEMP/rencomputer-rencal-sdk-0.5.0.tgz" >> "$GITHUB_ENV"
+          curl -fsSL --retry 3 https://github.com/longbridge/nsh/releases/download/v0.12.0/nsh-linux-x86_64.tar.gz -o nsh.tar.gz
+          echo "51bfac1ad4a0cda659142aa786fb90de2f141ef26c8c93571348c13a9a693cb0  nsh.tar.gz" | sha256sum -c -
+          tar -xzf nsh.tar.gz
+          echo "$RUNNER_TEMP/nsh/bin" >> "$GITHUB_PATH"
 
       - name: Build
         run: |

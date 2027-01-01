@@ -14,7 +14,7 @@ plugins = ["d5v7/rencal-view-board"]
 
 ## Development
 
-Use Node 24, pnpm 12 and the NSH 0.10.1 CLI. The build runs the pinned renCal SDK with pnpm and stages its sources in `.nsh/`. `nsh/App.tsx` starts the NSH view. The original React entry in `src/index.tsx` still builds for Tauri.
+Use Node 24, pnpm 12 and the NSH 0.12.0 CLI. The build runs the pinned renCal SDK with pnpm and stages its sources in `.nsh/`. `nsh/App.tsx` starts the NSH view. The original React entry in `src/index.tsx` still builds for Tauri.
 
 ```sh
 pnpm install
@@ -22,7 +22,7 @@ pnpm check
 pnpm build
 ```
 
-The default SDK is `@rencomputer/rencal-sdk@0.5.0`. Until it is published, run `pnpm pack` in renCal’s `packages/sdk/` and set `RENCAL_SDK` to the resulting absolute `file:/path/to/package.tgz` before checking or building. CI packs the SDK from a pinned renCal revision.
+The NSH SDK is `@rencomputer/rencal-sdk@0.5.0` from npm. To try an unreleased one, run `pnpm pack` in renCal’s `packages/sdk/` and set `RENCAL_SDK` to the resulting absolute `file:/path/to/package.tgz` before checking or building.
 
 Add the absolute path of this checkout to the `plugins` array in `~/.config/rencal/plugins.toml`. After a rebuild, switch to another view and back to reload the bundle.
 
